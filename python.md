@@ -2,6 +2,8 @@
 
 ### Requirements & Version Checking
 
+OS must be POSIX, i.e. any GNU/Linux or OSX machine.
+
 Python 2 version >= 2.7 is required, check with: ``` python --version ```
 
 Vim/GVim with +python support. To check on command line
@@ -51,19 +53,3 @@ PATH=$DIR/bin:$PATH make && sudo make install
 cd -      
 \rm -rf vim
 ```
- 
-### Windows
-
-#### GVim
-On Windows, the tux project provides an up to date GVim with support for many interpreters including +python & +lua. Download and extract relevant version: [32 bit](http://tuxproject.de/projects/vim/complete-x86.7z) [64 bit](http://tuxproject.de/projects/vim/complete.7z) [build info](http://tuxproject.de/projects/vim/)
-Ensure when you pick interpreter installers that match the architecture here, as with your machine. So if you are 32 bit, don't pick anything but 32 bit installers.
-
-Python support, I suggest ActiveState Python 2.7.x. [Download Page](http://www.activestate.com/activepython/downloads)
-
-#### [msys2](http://sourceforge.net/projects/msys2/)
-Untested, assumed based on ruby page.
-
-```sh
-pacman -S python vim
-```
-
