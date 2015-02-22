@@ -27,14 +27,9 @@ IMPORTANT: To use these daily, make sure your `.bashrc` or other init file updat
 ```sh
 #!/usr/bin/env bash
 PYTHON_URL=https://www.python.org/ftp/python/2.7.9/Python-2.7.9.tar.xz                                                                
-JOBS=1
-if [ -e /proc/cpuinfo ]; then
-    JOBS=$(cat /proc/cpuinfo | grep processor | wc -l)
-fi
 # This is where python & vim will be installed to
 DIR=/usr/local
-# Favor new builds over packages
-export PATH=$DIR/bin:$PATH
+
 
 # List of dependencies on Ubuntu
 sudo apt-get install build-essential autoconf libncurses5-dev xz-utils curl mercurial
@@ -45,18 +40,16 @@ curl -fLo $PYARC $PYTHON_URL
 xzcat $PYARC | tar xvf -
 cd Python*
 ./configure --prefix=$DIR
-make -j $JOBS
-sudo make install
+make && sudo make install
 cd -
 \rm -rf Python* $PYARC
 
 # Build vim with +python, install to $DIR
 hg clone https://code.google.com/p/vim/
 cd vim
-./configure --with-features=huge --enable-pythoninterp \
+PATH=$DIR/bin:$PATH ./configure --with-features=huge --enable-pythoninterp \
 --with-python-config-dir=$DIR/lib/python2.7/config --prefix=$DIR
-make -j $JOBS
-sudo make install
+PATH=$DIR/bin:$PATH make && sudo make install
 cd -      
 \rm -rf vim
 ```
