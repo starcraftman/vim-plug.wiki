@@ -66,6 +66,7 @@ Ensure when you pick interpreter installers that match the architecture here, as
 Python support, I suggest ActiveState Python 2.7.x. [Download Page](http://www.activestate.com/activepython/downloads)
 
 #### [msys2](http://sourceforge.net/projects/msys2/)
+Untested, assumed based on ruby page.
 
 ```sh
 pacman -S python vim
