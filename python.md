@@ -2,7 +2,7 @@
 
 ### Requirements & Version Checking
 
-OS must be POSIX, i.e. any GNU/Linux or OSX machine.
+OS = POSIX, so Linux, BSD or OSX. No plans for Windows support.
 
 Python 2 version >= 2.7 is required, check with: ``` python --version ```
 
@@ -21,7 +21,7 @@ sudo apt-get install vim
 If you are on an older Ubuntu machine with 2.6 or older, see compiling instructions below to get latest python and/or vim compiled. Alternatively, you can try to find a PPA with 2.7, but I can't recommend one.
 
 ### Compiling From Source On POSIX
-The following shell script should build python/vim assuming requirements are met, just change the apt-get line to whatever your package manager uses. Edit DIR to  change where python & vim will be installed to. 
+The following shell script should build python/vim assuming build requirements are met, just change the apt-get line to whatever your package manager uses. The DIR variable specifies install location for python & vim.
 
 IMPORTANT: To use these daily, make sure your `.bashrc` or other init file updates PATH so that $DIR/bin is on it. So for BASH, in your `.bashrc` append `export PATH=/usr/local/bin:$PATH`.
 
