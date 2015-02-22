@@ -2,12 +2,11 @@
 
 ### Requirements & Version Checking
 
-Python 2 with version >= 2.7 is required, check with the following command.
-``` python --version ```
+Python 2 version >= 2.7 is required, check with: ``` python --version ```
 
-Also required is vim with +python support. This can be checked with the command
+Vim/GVim with +python support. To check on command line
 ``` vim --version | grep +python ```
-Alternatively, read the output of `:version` from within vim.
+Alternatively, inside vim execute `:version`.
 
 If you don't have the requirements see below.
 
@@ -29,7 +28,6 @@ IMPORTANT: To use these daily, make sure your `.bashrc` or other init file updat
 PYTHON_URL=https://www.python.org/ftp/python/2.7.9/Python-2.7.9.tar.xz                                                                
 # This is where python & vim will be installed to
 DIR=/usr/local
-
 
 # List of dependencies on Ubuntu
 sudo apt-get install build-essential autoconf libncurses5-dev xz-utils curl mercurial
