@@ -36,15 +36,15 @@ DIR=/usr/local
 sudo apt-get install build-essential autoconf libncurses5-dev xz-utils curl mercurial
 
 # Build python 2.7, install to $DIR
-local pyarc=python.tar.xz
-curl -fLo $pyarc $PYTHON_URL
-xzcat $pyarc | tar xvf -
+PYARC=python.tar.xz
+curl -fLo $PYARC $PYTHON_URL
+xzcat $PYARC | tar xvf -
 cd Python*
 ./configure --prefix=$DIR
 make -j $JOBS
 sudo make install
 cd -
-\rm -rf Python* $pyarc
+\rm -rf Python* $PYARC
 
 # Build vim with +python, install to $DIR
 hg clone https://code.google.com/p/vim/
