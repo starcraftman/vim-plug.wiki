@@ -33,7 +33,7 @@ if [ -e /proc/cpuinfo ]; then
 fi
 # This is where python & vim will be installed to
 DIR=/usr/local
-# Path to fine new Python
+# Favor new builds over packages
 export PATH=$DIR/bin:$PATH
 
 # List of dependencies on Ubuntu
