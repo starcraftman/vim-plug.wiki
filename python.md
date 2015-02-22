@@ -20,13 +20,48 @@ sudo apt-get install vim
 If you are on an older Ubuntu machine with 2.6 or older, see compiling instructions below to get latest python and/or vim compiled. Alternatively, you can try to find a PPA with 2.7, but I can't recommend one.
 
 ### Compiling From Source On POSIX
-The following BASH script will do it for you. Though 
+The following shell script should build python/vim assuming requirements are met, just change the apt-get line to whatever your package manager uses. Edit DIR to  change where python & vim will be installed to. 
 
+```sh
+#!/usr/bin/env bash
+PYTHON_URL=https://www.python.org/ftp/python/2.7.9/Python-2.7.9.tar.xz                                                                
+JOBS=1
+if [ -e /proc/cpuinfo ]; then
+    JOBS=$(cat /proc/cpuinfo | grep processor | wc -l)
+fi
+# This is where python & vim will be installed to
+DIR=/usr/local
+
+# List of dependencies on Ubuntu
+sudo apt-get install build-essential autoconf libncurses5-dev xz-utils curl mercurial
+
+# Build python 2.7, install to $DIR
+local pyarc=python.tar.xz
+curl -fLo $pyarc $PYTHON_URL
+xzcat $pyarc | tar xvf -
+cd Python*
+./configure --prefix=$DIR
+make -j $JOBS
+sudo make install
+cd -
+\rm -rf Python* $pyarc
+
+# Build vim with +python, install to $DIR
+hg clone https://code.google.com/p/vim/
+cd vim
+./configure --with-features=huge --enable-pythoninterp \
+--with-python-config-dir=$DIR/lib/python2.7/config --prefix=$DIR
+make -j $JOBS
+sudo make install
+cd -      
+\rm -rf vim
+```
+ 
 ### Windows
 
 #### GVim
 On Windows, the tux project provides an up to date GVim with support for many interpreters including +python & +lua. Download and extract relevant version: [32 bit](http://tuxproject.de/projects/vim/complete-x86.7z) [64 bit](http://tuxproject.de/projects/vim/complete.7z) [build info](http://tuxproject.de/projects/vim/)
-Ensure when you later pick installers for the interpreters they match the architecture here, as with your machine. So if you are 32 bit, don't pick anything but 32 bit installers.
+Ensure when you pick interpreter installers that match the architecture here, as with your machine. So if you are 32 bit, don't pick anything but 32 bit installers.
 
 Python support, I suggest ActiveState Python 2.7.x. [Download Page](http://www.activestate.com/activepython/downloads)
 
