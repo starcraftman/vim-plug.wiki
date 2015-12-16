@@ -1,18 +1,3 @@
-
-### Freezing plugin version with commit hash
-
-```vim
-" Branch
-Plug 'rdnetto/YCM-Generator', { 'branch': 'stable' }
-
-" Tag
-Plug 'junegunn/vim-easy-align', { 'tag': '2.9.2' }
-
-" Commit hash
-Plug 'junegunn/fzf.vim', { 'commit': '9a45d70' }
-```
-
-
 ## Tips
 
 ### Automatic installation
