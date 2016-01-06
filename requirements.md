@@ -1,97 +1,87 @@
-# Overview
+## Requiremens
 
-Vim-plug now supports several installer methods.
-If more than one installer is available, the order of preference is almost always:
+#### Vim
 
-1. neovim
-1. ruby
-1. python
-1. python3
-1. viml
+vim-plug is known to work with Vim 7.0 or above, however 7.3+ is recommended.
 
-All installers naturally require git.
-If git is on the path, then the following should print 1.
+#### Git
 
-```viml
-:echo executable('git')
-```
+Most of the features should work with Git 1.7 or above.
+However, installing plugins with tags is [known to fail](https://github.com/junegunn/vim-plug/issues/174) if Git is older than 1.7.10.
+Git 1.8 or greater is recommended.
 
-### Neovim
+#### Neovim
 
-The neovim job based installer is only available when using neovim.
-The one caveat is that it is [not synchronous](https://github.com/junegunn/vim-plug/issues/104) like python or ruby installers.
-This affects you mainly when scripting, for instance `nvim +PlugUpdate +qa`.
+Simply install [neovim](https://github.com/neovim/neovim/wiki/Installing-Neovim) to make use of the job based installer.
+The one caveat is that it is [not synchronous](https://github.com/junegunn/vim-plug/issues/104) like the python or ruby installers.
+This affects you when scripting, for instance `nvim +PlugUpdate +qa`.
 In such cases vim-plug will use the python installer - which is synchronous - when available.
 
-#### Installing Neovim
-
-Neovim can be installed on many platforms. See [here](https://github.com/neovim/neovim/wiki/Installing-Neovim).
-
-To use the python installer during start up, install the pypi neovim library.
+To use the python installer, install the pypi neovim library, optionally to root with sudo.
 
 ```viml
-sudo pip install neovim
+pip install neovim
 ```
 
-If the neovim module is working, the following should work inside nvim.
+You can check the neovim module is working inside nvim by doing:
+
 ```viml
 :python print 'python works'
 ```
 
-#### Vim (Ruby)
+#### Ruby (Vim Only)
 
-The ruby installer requires the ruby interpreter and vim compiled with `+ruby` support.
+The ruby installer requires the ruby interpreter (1.8.7+) and vim compiled with `+ruby` support.
 
 You can check it works inside vim by:
+
 ```viml
 :ruby puts 'ruby works'
 ```
 
-#### Vim (Python or Python3)
+#### Python 2 or 3
 
-The python installer requires python version >= 2.6 or python3.
-Python 2.7 is recommended as many plugins still require python2.
+The python installer requires python version >= 2.6 or any version of 3.
+Python 2.7 is recommended as many plugins still require `+python`.
 Vim must be compiled with `+python` or `+python3`.
 
-For python to work, one of these must print without error.
-- python: `:python print 'python 2 works'`
-- python3: `python print('python 3 works')`
+To check the interfaces work:
+- `+python`: `:python print 'python 2 works'`
+- `+python3`: `:python print('python 3 works')`
 
-#### VimL
+## Platform Installation
 
-The vanilla installer should work anywhere.
-It is however single threaded and slow.
-It will always be selected as a last resort.
-
-# Platform Installation
-
-## Windows
+### Windows
 
 On Windows the python installer works for GVim and terminal vim.
 Ruby is only available when using vim from terminal.
-The configurations below have been tested by @starcraftman and work.
+The configurations below have been tested and work.
 
 #### GVim
 
-Installing GVim and required executables for Windows.
+Install GVim, python and git. Ensure all are the same architecture 32 or 64 bit.
 
-1. Insall python and put it on your PATH. For example [ActivePython 2.7](http://www.activestate.com/activepython/downloads).
-2. Install git and put it on your PATH. I suggest [Git For Windows](https://git-for-windows.github.io/). If you use the portable version, remember to edit your PATH variable to make it available on the cmd prompt. If you use the installer, it can be done for you by selecting "Use Git from Windows Command Prompt".
-3. Install [GVim](http://www.vim.org/download.php#pc) for Windows.
-   Any version with `+python` should do.
+1. Install GVim for Windows, any version with `+python` or `+python3` should do.
+  - Official [GVim](http://www.vim.org/download.php#pc)
+  - Community [build](https://tuxproject.de/projects/vim/), frequently updated to latest patch level.
+  - Any other version with `+python` should do.
+1. Insall a matching python and put it on your PATH. I suggest [Python 2.7](https://www.python.org/downloads/).
+1. Install git and put it on your PATH. I suggest [Git For Windows](https://git-for-windows.github.io/).
+   - If you use the portable version, remember to edit your PATH variable to make it available on the cmd prompt.
+   - If you use the installer, select "Use Git from Windows Command Prompt".
 
 #### msys2
 
-Install msys2 then install the required packages.
+Install msys2 then install the required packages. This will only allow you to use terminal vim.
 
 1. Install [msys2](https://msys2.github.io/)
 1. Install the required packages from terminal.
   1. Use ruby: `pacman -S vim git ruby`
   1. Use python: `pacman -S vim git python`
 
-Note: The ruby installer ONLY works from terminal.
+Reminder: The ruby installer ONLY works from terminal.
 
-## OSX
+### OSX
 
 OSX usually ships with vim and ruby so vim-plug should work out of the box.
 To update to latest ruby and vim use [rvm](https://rvm.io/)
@@ -99,7 +89,7 @@ and [homebrew](http://brew.sh/) respectively.
 
 #### Homebrew
 
-Assuming that you have already installed RVM and Homebrew
+Assuming that you have already installed RVM and Homebrew.
 
 ```sh
 rvm install ruby
@@ -107,11 +97,16 @@ rvm use ruby
 brew install vim
 ```
 
-## Linux
+Important note, if you compile against a partiular RVM and then change/remove it
+you may experience problems. To alleviate this compile ruby support dynamically
+or just link against the system ruby.
+
+### Linux
 
 #### Ubuntu, Debian & Derivatives
 
-The default vim works, just install any missing packages.
+The default vim has support for both python and ruby installers.
+Just ensure you have all the required packages.
 
 **Ruby**:
 ```sh
@@ -139,11 +134,11 @@ sudo pacman -S vim git python
 
 #### Building Vim & Python
 
-This step is a last resort, allowing you to build the requirements for vim-plug.
+This step is a **last** resort, allowing you to build the requirements for vim-plug.
 You should use this if:
   - Your version of python is too old.
   - Your version of vim doesn't have `+python` or `+python3`.
-  - You need a more recent version of one that isn't available from your package manager.
+  - You just want a more recent version of one that isn't available from your package manager.
 
 It should work on any POSIX machine with the required build-tools.
 Please change the dependencies line if your platform is not debian based.
