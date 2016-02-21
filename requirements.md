@@ -29,7 +29,7 @@ You can check the neovim module is working inside nvim by doing:
 :python print 'python works'
 ```
 
-#### Ruby (Vim Only)
+#### Ruby
 
 The ruby installer requires the ruby interpreter (1.8.7+) and vim compiled with `+ruby` support.
 
