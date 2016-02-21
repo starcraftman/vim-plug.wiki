@@ -81,25 +81,19 @@ Install msys2 then install the required packages. This will only allow you to us
 
 Reminder: The ruby installer ONLY works from terminal.
 
-### OSX
+### OS X
 
-OSX usually ships with vim and ruby so vim-plug should work out of the box.
-To update to latest ruby and vim use [rvm](https://rvm.io/)
-and [homebrew](http://brew.sh/) respectively.
+OS X ships with Vim with Ruby support, so the parallel installer should work out of the box.
+Also, you can easily install the latest version of Vim using [Homebrew](http://brew.sh/).
 
-#### Homebrew
+#### Issues with RVM
 
-Assuming that you have already installed RVM and Homebrew.
+If you use RVM and have issues, build Vim with system default Ruby.
 
 ```sh
-rvm install ruby
-rvm use ruby
-brew install vim
+rvm use system
+brew reinstall vim
 ```
-
-Important note, if you compile against a partiular RVM and then change/remove it
-you may experience problems. To alleviate this compile ruby support dynamically
-or just link against the system ruby.
 
 ### Linux
 
