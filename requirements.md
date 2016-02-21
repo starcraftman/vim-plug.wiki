@@ -1,4 +1,4 @@
-## Requiremens
+## Requirements
 
 #### Vim
 
